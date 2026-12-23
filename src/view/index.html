@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>查看申請｜臺北市立大學臨時停車申請系統</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+  <script type="module" src="../scripts/view.js"></script>
+</head>
+<body>
+  <app-header></app-header>
+  <main aria-busy="true">
+    <header class="banner">
+      <div class="banner__inner">
+        <a class="back-link" href="../dashboard/"><span class="icon icon--left"></span>返回申請總覽</a>
+        <h1 class="page-title">申請資訊</h1>
+        <span id="status"></span>
+      </div>
+    </header>
+    <loading-car>載入中…</loading-car>
+    <div class="page">
+      <p id="not-found" class="card empty-state" hidden>找不到此申請，或您沒有檢視權限。</p>
+      <div id="application" class="stack" hidden>
+        <section id="decline-reason" class="card message-card" hidden>
+          <h2 class="field__label"></h2>
+          <div>
+            <p data-reason></p>
+            <p class="message-card__meta" data-reviewer></p>
+          </div>
+        </section>
+        <application-info></application-info>
+        <guest-table></guest-table>
+        <progress-tracker></progress-tracker>
+      </div>
+      <div id="view-actions" class="actions" hidden>
+        <a id="edit-link" class="button button--primary">修改申請</a>
+        <button type="button" id="cancel-button" class="button button--plain">取消申請</button>
+      </div>
+    </div>
+  </main>
+  <app-footer></app-footer>
+</body>
+</html>
