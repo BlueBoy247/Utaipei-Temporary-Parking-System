@@ -36,8 +36,7 @@ Utaipei-Temporary-Parking-System/
 │   ├── scripts/          各頁面的程式與共用規則
 │   ├── styles/           樣式
 │   ├── mock/             以 localStorage 模擬的後端（含約 0.5 秒的模擬延遲，見 network.js）
-│   ├── assets/           圖片與圖示
-│   └── bridge.md         設計討論紀錄
+│   └── assets/           圖片與圖示
 ├── plan.md
 └── README.md
 ```
