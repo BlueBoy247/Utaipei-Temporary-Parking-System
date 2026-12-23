@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>行事曆管理｜臺北市立大學臨時停車申請系統</title>
+  <link rel="icon" href="../../assets/icon.png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+  <script type="module" src="../../scripts/manage-holidays.js"></script>
+</head>
+<body>
+  <app-header></app-header>
+  <main aria-busy="true">
+    <header class="banner">
+      <div class="banner__inner">
+        <h1 class="page-title">行事曆管理</h1>
+        <p class="page-lead">用於計算申請期限，未列出的日期以週六、週日為例假日。年度資料可由<a class="link" href="https://data.ntpc.gov.tw/datasets/308dcd75-6434-45bc-a95f-584da4fed251" target="_blank" rel="noopener">政府行政機關辦公日曆表</a>下載，支援 JSON 與 CSV。</p>
+      </div>
+    </header>
+    <loading-car>載入中…</loading-car>
+    <div class="page">
+      <div class="section-head">
+        <button type="button" class="button button--primary button--small" id="add" aria-label="新增日期">＋新增</button>
+        <span class="select">
+          <select id="year" aria-label="年度"></select>
+          <span class="icon icon--down"></span>
+        </span>
+        <label class="outline-button">匯入年度資料<input type="file" class="visually-hidden" id="import" accept=".json,.csv,application/json,text/csv"></label>
+      </div>
+      <data-table label="放假日與補行上班日"></data-table>
+
+      <dialog id="holiday-dialog" class="dialog" aria-labelledby="holiday-dialog-title">
+        <form>
+          <h2 class="dialog__title" id="holiday-dialog-title"></h2>
+          <div class="form-grid">
+            <label class="form-field">
+              日期
+              <input class="text-input" type="date" name="date" autocomplete="off" required>
+            </label>
+            <label class="form-field">
+              類型
+              <span class="select"><select name="type"><option value="holiday">放假日</option><option value="workday">補行上班日</option></select><span class="icon icon--down"></span></span>
+            </label>
+            <label class="form-field form-field--wide">
+              名稱
+              <input class="text-input" type="text" name="name" autocomplete="off" maxlength="30" required>
+            </label>
+          </div>
+          <p class="error" role="alert"></p>
+          <div class="dialog__actions">
+            <button type="button" class="button button--plain" data-close>取消</button>
+            <button type="submit" class="button button--primary">儲存</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </main>
+  <app-footer></app-footer>
+</body>
+</html>
