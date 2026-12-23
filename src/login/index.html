@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登入｜臺北市立大學臨時停車申請系統</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+  <script type="module" src="../scripts/login.js"></script>
+</head>
+<body>
+  <app-header></app-header>
+  <main class="login">
+    <form id="login-form" class="login__form">
+      <div>
+        <h1 class="page-title">登入系統</h1>
+        <p class="page-lead">示範系統，輸入任意帳號與密碼即可登入。請勿使用真實密碼。</p>
+      </div>
+      <label class="form-field">
+        帳號
+        <input class="text-input" type="text" name="account" maxlength="64" autocomplete="username" autocapitalize="none" autofocus required>
+      </label>
+      <label class="form-field">
+        密碼
+        <input class="text-input" type="password" name="password" autocomplete="off" required>
+      </label>
+      <p id="login-error" class="error" role="alert"></p>
+      <button type="submit" class="button button--primary">登入</button>
+      <section class="demo-accounts" aria-labelledby="demo-title">
+        <h2 id="demo-title" class="demo-accounts__title">示範帳號快速登入</h2>
+        <ul id="demo-accounts" class="demo-accounts__list"></ul>
+      </section>
+    </form>
+  </main>
+  <app-footer></app-footer>
+</body>
+</html>
