@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>停車場管理｜臺北市立大學臨時停車申請系統</title>
+  <link rel="icon" href="../../assets/icon.png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+  <script type="module" src="../../scripts/manage-capacity.js"></script>
+</head>
+<body>
+  <app-header></app-header>
+  <main aria-busy="true">
+    <header class="banner">
+      <div class="banner__inner">
+        <h1 class="page-title">停車場管理</h1>
+        <p class="page-lead">停車場當日申請車輛達上限後，無法再送出新的申請。</p>
+      </div>
+    </header>
+    <loading-car>載入中…</loading-car>
+    <div class="page dashboard">
+      <section>
+        <div class="section-head">
+          <h2 class="section-title">停車場</h2>
+          <button type="button" class="button button--primary button--small" id="add" aria-label="新增停車場">＋新增</button>
+        </div>
+        <data-table label="停車場"></data-table>
+      </section>
+
+      <section id="daily">
+        <div class="section-head">
+          <h2 class="section-title">每日車位</h2>
+          <span class="select">
+            <select id="lot" aria-label="選擇停車場"></select>
+            <span class="icon icon--down"></span>
+          </span>
+        </div>
+        <div class="card capacity">
+          <div>
+            <month-calendar></month-calendar>
+            <p class="form-field__hint">日期下方為「已申請／上限」，包含審核中的案件。</p>
+          </div>
+          <div class="capacity__day" aria-live="polite">
+            <h3 class="capacity__date" id="day-title"></h3>
+            <usage-meter></usage-meter>
+            <form id="day-form" class="inline-form">
+              <label class="form-field">當日上限<input class="text-input" type="number" name="limit" min="0" max="999" required></label>
+              <button type="submit" class="button button--primary button--small">儲存</button>
+              <button type="button" class="button button--plain button--small" id="reset-day">恢復預設</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <dialog id="lot-dialog" class="dialog" aria-labelledby="lot-dialog-title">
+      <form>
+        <h2 class="dialog__title" id="lot-dialog-title"></h2>
+        <div class="form-grid">
+          <label class="form-field form-field--wide">
+            停車場名稱
+            <input class="text-input" type="text" name="name" maxlength="30" autocomplete="off" required>
+          </label>
+          <label class="form-field">
+            校區
+            <span class="select">
+              <select name="campus" required>
+                <option value="">請選擇校區</option>
+                <option value="博愛">博愛校區</option>
+                <option value="天母">天母校區</option>
+              </select>
+              <span class="icon icon--down"></span>
+            </span>
+          </label>
+          <label class="form-field">
+            每日上限（輛）
+            <input class="text-input" type="number" name="limit" min="0" max="999" required>
+          </label>
+        </div>
+        <p class="error" role="alert"></p>
+        <div class="dialog__actions">
+          <button type="button" class="button button--plain" data-close>取消</button>
+          <button type="submit" class="button button--primary">儲存</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <app-footer></app-footer>
+</body>
+</html>
