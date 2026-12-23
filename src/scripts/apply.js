@@ -60,7 +60,7 @@ function showUnits(units) {
       ? `<input type="hidden" name="unit" value="${escapeHtml(units[0])}">${escapeHtml(units[0])}`
       : `<span class="select">
           <select id="unit" name="unit" required>
-            <option value="">請選擇申請單位（由該單位主管審查）</option>
+            <option value="">請選擇（由該單位主管審查）</option>
             ${units.map((unit) => `<option>${escapeHtml(unit)}</option>`).join('')}
           </select>
           <span class="icon icon--down"></span>
