@@ -4,7 +4,7 @@ import * as seed from './seed.js';
 
 const KEY = 'parking.db';
 // 資料結構或初始資料改變時加 1，瀏覽器中的舊資料會改用新的初始資料
-const VERSION = 4;
+const VERSION = 5;
 const LOG_LIMIT = 1000;
 
 const initialDatabase = () => structuredClone({ ...seed, holidays, logs: [], version: VERSION });

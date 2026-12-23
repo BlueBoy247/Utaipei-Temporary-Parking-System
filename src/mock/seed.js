@@ -44,7 +44,7 @@ export const parkingLots = [
 export const dayLimits = [];
 
 export const blacklist = [
-  { id: 1, plate: 'TST-9999', reason: '範例：未停放於停車格內，妨礙通行', createdDate: '2026-10-01', endDate: '' },
+  { id: 1, plate: 'TST-9999', reason: '未停放於停車格內，妨礙通行', createdDate: '2026-10-01', endDate: '' },
 ];
 
 export const announcements = [
@@ -74,7 +74,7 @@ export const announcements = [
   },
 ];
 
-// 設計稿只給了人數、沒有名單的申請，以明顯的假資料補足。
+// 示範用的貴賓名單，以編號產生，不對應真實人物與車輛。
 // 第八代車牌不使用數字 4，因此跳過含 4 的編號。
 function placeholderGuests(count, startTime, endTime) {
   const numbers = Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(2, '0')).filter((no) => !no.includes('4'));
@@ -170,14 +170,14 @@ export const applications = [
     state: 'active',
     progress: ['2026-10-08'],
   },
-  // 以下三筆不在設計稿中，用來展示退件、駁回與「每日臨停一覽」。
+  // 以下三筆分別為退件、駁回與已完成的案件
   {
     id: 6,
     applicantId: 'u11316042',
     unit: '資訊科學系',
     submittedAt: '2026-10-08T13:00:00',
     lotId: 3,
-    eventName: '範例活動（退件）',
+    eventName: '系友座談會',
     eventDate: '2027-01-08',
     startTime: '09:00',
     endTime: '12:00',
@@ -192,7 +192,7 @@ export const applications = [
     unit: '資訊科學系',
     submittedAt: '2026-10-08T14:00:00',
     lotId: 4,
-    eventName: '範例活動（駁回）',
+    eventName: '程式設計競賽',
     eventDate: '2027-01-15',
     startTime: '09:00',
     endTime: '12:00',
@@ -207,7 +207,7 @@ export const applications = [
     unit: '資訊科學系',
     submittedAt: '2026-12-14T09:00:00',
     lotId: 1,
-    eventName: '範例活動（已完成）',
+    eventName: '產業專題講座',
     eventDate: '2026-12-28',
     startTime: '13:00',
     endTime: '17:00',
@@ -220,6 +220,6 @@ export const applications = [
 export const notifications = [
   { id: 1, userId: 'u11316042', applicationId: 1, event: 'approved', message: '「動態網頁設計期中作業報告」已完成車牌建檔', createdAt: '2026-10-06T15:00:00', read: true },
   { id: 2, userId: 'yhchen', applicationId: 5, event: 'received', message: '張育綸送出「動態網頁設計期末成果發表（二）」，待您審查', createdAt: '2026-10-08T12:00:00', read: false },
-  { id: 3, userId: 'u11316042', applicationId: 6, event: 'returned', message: '「範例活動（退件）」已被退件，請修正後重新送出', createdAt: '2026-10-12T10:00:00', read: false },
-  { id: 4, userId: 'u11316042', applicationId: 7, event: 'rejected', message: '「範例活動（駁回）」已被駁回', createdAt: '2026-10-13T10:00:00', read: false },
+  { id: 3, userId: 'u11316042', applicationId: 6, event: 'returned', message: '「系友座談會」已被退件，請修正後重新送出', createdAt: '2026-10-12T10:00:00', read: false },
+  { id: 4, userId: 'u11316042', applicationId: 7, event: 'rejected', message: '「程式設計競賽」已被駁回', createdAt: '2026-10-13T10:00:00', read: false },
 ];
