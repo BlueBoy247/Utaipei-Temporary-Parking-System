@@ -9,9 +9,10 @@ class ApplicationInfo extends HTMLElement {
       ['申請人Email', item.applicant.email],
       ['申請日期', formatLongDate(item.progress[0])],
       ['停車校區', `${item.lot.campus}校區，${item.lot.name}`],
-      ['活動時間', `${formatLongDate(item.eventDate)}（${weekday(item.eventDate)}）  ${item.startTime} 至 ${item.endTime}`],
+      ['活動時間', `${formatLongDate(item.eventDate)}（${weekday(item.eventDate)}）  ${item.startTime}\u00a0至\u00a0${item.endTime}`],
       ['活動名稱', item.eventName],
     ];
+    // 空間不足時，Email 優先在 @ 後換行
     this.innerHTML = `
       <dl class="card info-grid">
         ${fields
@@ -19,7 +20,7 @@ class ApplicationInfo extends HTMLElement {
             ([label, value]) => `
               <div class="field${label === '活動名稱' ? ' field--wide' : ''}">
                 <dt class="field__label">${label}</dt>
-                <dd class="field__value">${escapeHtml(value)}</dd>
+                <dd class="field__value">${escapeHtml(value).replace('@', '@<wbr>')}</dd>
               </div>`,
           )
           .join('')}

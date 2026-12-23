@@ -29,7 +29,7 @@ const { eventName } = form.elements;
 const fieldErrors = setUpFieldErrors(form);
 
 document.querySelector('#applicant-name').textContent = user.name;
-document.querySelector('#applicant-email').textContent = user.email;
+document.querySelector('#applicant-email').innerHTML = escapeHtml(user.email).replace('@', '@<wbr>');
 document.querySelector('#applied-date').textContent = formatLongDate(todayIso());
 const earliest = earliestEventDate(await listHolidays());
 eventDate.input.min = earliest;
