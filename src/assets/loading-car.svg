@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 90" width="240" height="90">
+<style>
+  .scene { animation: pass 2.4s linear infinite; }
+  .road { animation: road .6s linear infinite; }
+  .body { animation: bounce .4s ease-in-out infinite alternate; }
+  .car { animation: drive 2.4s ease-in-out infinite alternate; }
+  .wheel { animation: spin .6s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pass { to { transform: translateX(-240px); } }
+  @keyframes road { to { transform: translateX(-30px); } }
+  @keyframes bounce { to { transform: translateY(-1.5px); } }
+  @keyframes drive { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<g class="scene" fill="#c3d0d9">
+  <g id="trees">
+    <path d="M28 76V58h4v18z"/><circle cx="30" cy="48" r="14"/>
+    <path d="M118 76V62h4v14z"/><circle cx="120" cy="54" r="10"/>
+    <path d="M186 76V56h4v20z"/><circle cx="188" cy="44" r="15"/>
+  </g>
+  <use href="#trees" x="240"/>
+</g>
+<path d="M0 77h240" stroke="#5d7487" stroke-width="2"/>
+<path class="road" d="M0 85h270" stroke="#5d7487" stroke-width="2" stroke-dasharray="16 14"/>
+<g class="car">
+  <g class="body">
+    <path d="M78 66V54q0-6 6-7l12-2 11-13q3-4 8-4h20q5 0 8 4l11 13 9 2q7 1 7 8v11q0 3-3 3H81q-3 0-3-3z" fill="#125086"/>
+    <path d="M102 45l8-10q2-2 5-2h8v12zM127 33h7q3 0 5 2l8 10h-20z" fill="#d7ebff"/>
+    <path d="M163 51h7v6h-5q-2 0-2-2z" fill="#ffd27a"/>
+    <path d="M78 53h5v6h-5z" fill="#b3261e"/>
+  </g>
+  <g class="wheel"><circle cx="97" cy="68" r="9" fill="#1d3a57"/><circle cx="97" cy="68" r="4.5" fill="#e8f1f5"/><path d="M97 60v16M89 68h16" stroke="#1d3a57" stroke-width="1.6"/></g>
+  <g class="wheel"><circle cx="151" cy="68" r="9" fill="#1d3a57"/><circle cx="151" cy="68" r="4.5" fill="#e8f1f5"/><path d="M151 60v16M143 68h16" stroke="#1d3a57" stroke-width="1.6"/></g>
+</g>
+</svg>
