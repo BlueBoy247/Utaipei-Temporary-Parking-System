@@ -283,46 +283,71 @@ guest-table:not([editable]) .guest-table th:nth-child(n + 2) { width: auto; }
   .announcement-list button { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 10px 0; }
   .announcement-list time { font-size: 13px; }
 
-  .page-control { gap: 8px; }
-  .page-control__button { height: 40px; padding: 0 10px; }
-  .table-card { padding: 0 16px 12px; }
-  .section-head select { min-width: 136px; }
-  .section-head .text-input { flex: 1 1 100%; width: 100%; }
+  .page-control { gap: 8px; font-size: 14px; }
+  .page-control__button { height: 36px; padding: 0 10px; font-size: 14px; }
+  .table { font-size: 15px; }
+  .table-card { padding: 0 14px 4px; }
+  .table-card page-control { padding: 10px 0 8px; }
+
+  /* 標題、按鈕與篩選盡量排在同一行 */
+  .section-head { gap: 8px 10px; margin-bottom: 10px; }
+  .section-head .select { flex: 1 1 104px; max-width: 170px; }
+  .section-head select { width: 100%; min-width: 0; }
+  .section-head .text-input { flex: 1 1 150px; width: auto; min-width: 0; }
+  .section-head:has(#date) #search { flex-basis: 100%; }
 
   /* 申請列表：活動名稱為標題，其餘資訊精簡成一行 */
-  .application-table tbody tr:not(:has(.table__empty)) { display: grid; grid-template-columns: auto auto 1fr auto; gap: 4px 14px; padding: 16px 0; }
-  .application-table td:not(.table__empty) { display: block; min-height: 0; padding: 0; color: var(--color-muted); }
+  .application-table tbody tr:not(:has(.table__empty)) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+  .application-table td:not(.table__empty) { display: block; padding: 0; color: var(--color-muted); font-size: 14px; }
   .application-table td:not(.table__empty)::before { content: none; }
-  .application-table td:nth-child(2) { grid-column: 1 / -1; order: -1; color: var(--color-ink); font-size: 17px; font-weight: 500; }
-  .application-table td:nth-child(1) { grid-column: 1 / -1; }
-  .application-table .table__sub { display: inline; margin-left: 8px; font-size: inherit; }
+  .application-table td:nth-child(2) { flex: 0 0 100%; order: -1; color: var(--color-ink); font-size: 16px; font-weight: 500; }
+  .application-table .table__sub { display: inline; margin-left: 6px; font-size: inherit; }
   .application-table td:nth-child(4)::after { content: ' 位貴賓'; }
-  .application-table td:nth-child(5) { grid-column: 1 / 4; color: var(--color-ink); }
-  .application-table td:nth-child(6) { grid-column: 4; }
-  .application-table td > a { padding: 0; }
+  /* 強制換行，讓狀態與操作固定在最後一行 */
+  .application-table tbody tr:not(:has(.table__empty))::after { flex: 0 0 100%; order: 1; content: ''; }
+  .application-table td:nth-child(5) { flex: 1; order: 2; color: var(--color-ink); font-size: 15px; }
+  .application-table td:nth-child(6) { order: 2; font-size: 15px; }
+  .mini-steps { width: 104px; margin-top: 3px; }
 
-  /* 管理列表：主要名稱為標題，操作放在右上角 */
-  data-table .table tbody tr { position: relative; display: flex; flex-direction: column; }
-  data-table td:has(> .table__title) { order: -1; grid-template-columns: minmax(0, 1fr); padding-right: 96px; font-size: 17px; }
-  data-table td:has(> .table__title)::before, data-table td:has([data-action])::before { content: none; }
-  data-table td:has([data-action]) { position: absolute; top: 12px; right: 0; display: block; }
+  /* 管理列表：主要名稱為標題，操作在右上角，其餘欄位依寬度並排 */
+  data-table .table tbody tr:not(:has(.table__empty)) { position: relative; display: flex; flex-wrap: wrap; gap: 2px 18px; }
+  data-table .table td:not(.table__empty, :empty) { display: flex; align-items: baseline; gap: 8px; min-width: 0; max-width: 100%; }
+  data-table .table td:not(.table__empty)::before { flex: none; }
+  data-table .table td:has(> .table__title) { flex: 0 0 100%; order: -1; padding-right: 88px; font-size: 16px; }
+  data-table .table td:has(> .table__title)::before, data-table .table td:has([data-action])::before, data-table .table td:has(> .status)::before { content: none; }
+  data-table .table td:has([data-action]) { position: absolute; top: 8px; right: 0; display: block; }
+  data-table .table__sub { display: inline; margin-left: 8px; }
 
-  /* 唯讀的貴賓名單：序號與姓名為標題，建檔勾選放在右上角 */
-  .guest-table tr:has(td):not(:has(.guest-table__input, .table__empty)) { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; }
-  .guest-table tr:not(:has(.guest-table__input)) td:nth-child(n + 3) { grid-column: 1 / -1; }
-  .guest-table tr:not(:has(.guest-table__input)) td:nth-child(-n + 2) { display: block; font-size: 17px; font-weight: 500; }
-  .guest-table tr:not(:has(.guest-table__input)) td:nth-child(-n + 2)::before { content: none; }
-  .guest-table tr:not(:has(.guest-table__input)) td:nth-child(6) { position: absolute; top: 12px; right: 0; display: flex; align-items: center; gap: 8px; }
+  .guest-table td, .guest-table td:has(.guest-table__input) { padding: 0; }
+  /* 唯讀的貴賓名單：序號與姓名為標題，手機、車號與時間排成一行，建檔勾選放在右上角 */
+  .guest-table tr:has(td):not(:has(.guest-table__input, .table__empty)) { position: relative; display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 10px 0; }
+  .guest-table tr:not(:has(.guest-table__input)) td { display: block; }
+  .guest-table tr:not(:has(.guest-table__input)) td::before { content: none; }
+  .guest-table tr:not(:has(.guest-table__input)) td:nth-child(1) { flex: 0 0 1.4em; margin-right: -6px; color: var(--color-muted); }
+  .guest-table tr:not(:has(.guest-table__input)) td:nth-child(2) { flex: 0 0 calc(100% - 1.4em - 8px); padding-right: 72px; font-size: 16px; font-weight: 500; }
+  .guest-table tr:not(:has(.guest-table__input)) td:nth-child(6) { position: absolute; top: 10px; right: 0; display: flex; align-items: center; gap: 8px; }
+  .guest-table tr:not(:has(.guest-table__input)) td:nth-child(6)::before { content: attr(data-label); }
 
-  .info-grid { padding: 14px 16px; }
-  .guest-card { padding: 0 16px 16px; }
-  .guest-table td, .guest-table td:has(.guest-table__input) { padding: 4px 0; }
-  .guest-table__input { width: 100%; }
+  /* 可編輯的貴賓名單：刪除放在右上角 */
+  .guest-table tr:has(.guest-table__input) { position: relative; display: grid; gap: 8px; }
+  .guest-table tr:has(.guest-table__input) td:nth-child(6) { position: absolute; top: 8px; right: 0; display: block; }
+  .guest-table tr:has(.guest-table__input) td:nth-child(6)::before { content: none; }
+  .guest-table__input { width: 100%; height: var(--control-height); font-size: 16px; }
   .guest-table .field-error { grid-column: 2; }
   .guest-table__input, .guest-table .picker { border-color: var(--color-control); }
-  .guest-toolbar { padding-inline: 0; }
-  .guest-toolbar__label { flex-basis: 100%; }
+  .guest-card { padding: 0 14px 14px; }
+  guest-table:not([editable]) .guest-card { padding-bottom: 4px; }
+  .guest-card__add { height: var(--control-height); margin-top: 4px; }
+  .guest-toolbar { gap: 8px 10px; padding: 12px 0; }
+  .guest-toolbar__label { flex: 1 0 calc(100% - 110px); }
   .guest-toolbar__import { margin-left: 0; }
+  .guest-toolbar .time-range, .guest-toolbar [data-apply-times] { order: 1; }
+  .time-range .picker { height: var(--control-height); }
+
+  .info-grid { gap: 6px 24px; padding: 14px; }
+  .field { min-height: 0; }
+  .field:not(:has(input, select)) { align-items: baseline; }
+  .field__label { flex-basis: 6.5em; color: var(--color-muted); font-size: 14px; }
 
   .progress-card { display: block; padding: 16px 8px; }
   .progress-card__title { margin: 0 8px 14px; }
@@ -333,6 +358,14 @@ guest-table:not([editable]) .guest-table th:nth-child(n + 2) { width: auto; }
   .calendar__grid td { padding: 1px; }
   .calendar__day { height: 50px; }
   .calendar__mark { font-size: 13px; }
+}
+
+@media (min-width: 520px) and (max-width: 767px) {
+  /* 可編輯的貴賓名單：每位貴賓的欄位排成兩欄，標題在上 */
+  .guest-table tr:has(.guest-table__input) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .guest-table tr:has(.guest-table__input) td:nth-child(1) { grid-column: 1 / -1; }
+  .guest-table tr:has(.guest-table__input) td:nth-child(n + 2) { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; }
+  .guest-table tr:has(.guest-table__input) .field-error { grid-column: 1; }
 }
 
 @media (max-width: 519px) {
