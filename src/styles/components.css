@@ -400,6 +400,7 @@ guest-table:not([editable]) .guest-table th:nth-child(n + 2) { width: auto; }
 }
 
 @media (max-width: 359px) {
+  .section-head #search { flex-basis: 100%; }
   .info-grid, .guest-table { font-size: 14px; }
   .application-table td:not(.table__empty) { font-size: 13px; }
   .application-table td:nth-child(2) { font-size: 15px; }
