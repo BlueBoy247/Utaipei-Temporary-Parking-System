@@ -162,7 +162,7 @@ main > loading-car { min-height: 60vh; }
   .stack { gap: 12px; }
   .section-title { font-size: 19px; }
   .actions { gap: 10px; margin-top: 16px; }
-  .actions .button { flex: 1 1 90px; }
+  .actions .button { flex: 1 1 80px; }
   #status { font-size: 16px; }
   main > loading-car { min-height: 50vh; }
 
