@@ -194,7 +194,7 @@ class GuestTable extends HTMLElement {
         <td data-label="入校起迄時間">${escapeHtml(guest.startTime)} 至 ${escapeHtml(guest.endTime)}</td>
         ${
           this.registering
-            ? `<td data-label="建檔"><input type="checkbox" class="checkbox" aria-label="${escapeHtml(guest.plate)} 已建檔" ${guest.registered ? 'checked' : ''}></td>`
+            ? `<td data-label="建檔"><label class="guest-table__register"><input type="checkbox" class="checkbox" aria-label="${escapeHtml(guest.plate)} 已建檔" ${guest.registered ? 'checked' : ''}></label></td>`
             : ''
         }
       </tr>`;

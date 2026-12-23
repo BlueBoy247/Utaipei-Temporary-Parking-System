@@ -327,6 +327,7 @@ guest-table:not([editable]) .guest-table th:nth-child(n + 2) { width: auto; }
   .guest-table tr:not(:has(.guest-table__input)) td:nth-child(2) { flex: 0 0 calc(100% - 1.4em - 8px); padding-right: 72px; font-size: 16px; font-weight: 500; }
   .guest-table tr:not(:has(.guest-table__input)) td:nth-child(6) { position: absolute; top: 10px; right: 0; display: flex; align-items: center; gap: 8px; }
   .guest-table tr:not(:has(.guest-table__input)) td:nth-child(6)::before { content: attr(data-label); }
+  .guest-table__register::after { position: absolute; inset: -10px -14px -10px -10px; content: ''; }
 
   /* 可編輯的貴賓名單：刪除放在右上角 */
   .guest-table tr:has(.guest-table__input) { position: relative; display: grid; gap: 8px; }
