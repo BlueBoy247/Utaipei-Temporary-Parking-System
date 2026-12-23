@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系統日誌｜臺北市立大學臨時停車申請系統</title>
+  <link rel="icon" href="../../assets/icon.png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+  <script type="module" src="../../scripts/manage-logs.js"></script>
+</head>
+<body>
+  <app-header></app-header>
+  <main aria-busy="true">
+    <header class="banner">
+      <div class="banner__inner">
+        <h1 class="page-title">系統日誌</h1>
+        <p class="page-lead">記錄登入、申請、審核與管理操作，保留最近 1000 筆。</p>
+      </div>
+    </header>
+    <loading-car>載入中…</loading-car>
+    <div class="page">
+      <div class="section-head">
+        <input type="search" class="text-input" id="search" placeholder="帳號、姓名或內容" aria-label="搜尋帳號、姓名或內容">
+        <span class="select">
+          <select id="action" aria-label="依操作篩選"></select>
+          <span class="icon icon--down"></span>
+        </span>
+        <input type="date" class="text-input" id="date" aria-label="依日期篩選">
+      </div>
+      <data-table label="系統日誌"></data-table>
+    </div>
+  </main>
+  <app-footer></app-footer>
+</body>
+</html>
