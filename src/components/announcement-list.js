@@ -3,7 +3,7 @@
 import { listPublishedAnnouncements } from '../mock/announcements.js';
 import { escapeHtml, formatDate } from '../scripts/utils.js';
 
-const ROTATE_INTERVAL = 5000;
+const ROTATE_INTERVAL = 3000;
 
 class AnnouncementList extends HTMLElement {
   async connectedCallback() {
@@ -50,7 +50,7 @@ class AnnouncementList extends HTMLElement {
       </div>`;
   }
 
-  /** 每則停留 5 秒。滑鼠移入、鍵盤聚焦、開啟公告視窗或切換到其他分頁時暫停，恢復後重新計時 */
+  /** 每則停留 3 秒。滑鼠移入、鍵盤聚焦、開啟公告視窗或切換到其他分頁時暫停，恢復後重新計時 */
   rotate(bar, dialog) {
     const buttons = [...bar.querySelectorAll('button')];
     let current = 0;
