@@ -1,6 +1,6 @@
 // <picker-field type="date|time" name="..." label="..." [optional]>
 // 原生日期／時間欄位的顯示格式會隨瀏覽器語系改變，因此將原生欄位設為透明，
-// 疊在依設計稿格式呈現的文字上；選擇器、鍵盤操作與表單驗證皆維持原生行為。
+// 疊在統一格式的文字上；選擇器、鍵盤操作與表單驗證皆維持原生行為。
 import { escapeHtml, formatDate, weekday } from '../scripts/utils.js';
 
 class PickerField extends HTMLElement {
