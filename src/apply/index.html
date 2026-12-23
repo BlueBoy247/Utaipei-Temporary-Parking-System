@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新增申請｜臺北市立大學臨時停車申請系統</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+  <script type="module" src="../scripts/apply.js"></script>
+</head>
+<body>
+  <app-header></app-header>
+  <main aria-busy="true">
+    <header class="banner">
+      <div class="banner__inner">
+        <h1 class="page-title">新增申請</h1>
+        <p class="page-lead">申請期限為活動 2 日前提出（扣除例假日），最早可選 <strong id="earliest-date"></strong></p>
+      </div>
+    </header>
+    <loading-car>載入中…</loading-car>
+    <div class="page page--apply">
+      <form id="apply-form" class="stack" hidden>
+        <section id="decline-reason" class="card message-card message-card--returned" hidden>
+          <h2 class="field__label">退件理由</h2>
+          <p></p>
+        </section>
+
+        <div class="card info-grid">
+          <div class="field">
+            <span class="field__label">申請人姓名</span>
+            <span class="field__value" id="applicant-name"></span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="unit">申請單位</label>
+            <span class="field__value" id="unit-field"></span>
+          </div>
+          <div class="field">
+            <span class="field__label">申請人Email</span>
+            <span class="field__value" id="applicant-email"></span>
+          </div>
+          <div class="field">
+            <span class="field__label">申請日期</span>
+            <span class="field__value" id="applied-date"></span>
+          </div>
+          <div class="field" role="radiogroup" aria-labelledby="campus-label">
+            <span class="field__label" id="campus-label">停車校區</span>
+            <span class="field__value radio-row">
+              <label><input type="radio" name="campus" value="博愛" checked>博愛校區</label>
+              <label><input type="radio" name="campus" value="天母">天母校區</label>
+            </span>
+          </div>
+          <div class="field" role="group" aria-labelledby="time-label">
+            <span class="field__label" id="time-label">活動時間</span>
+            <span class="field__value schedule">
+              <picker-field type="date" name="eventDate" label="活動日期"></picker-field>
+              <span class="schedule__time">
+                <picker-field type="time" name="startTime" label="開始時間"></picker-field>
+                <span>至</span>
+                <picker-field type="time" name="endTime" label="結束時間"></picker-field>
+              </span>
+            </span>
+          </div>
+          <div class="field field--wide">
+            <label class="field__label" for="event-name">活動名稱</label>
+            <span class="field__value">
+              <input type="text" class="text-input" id="event-name" name="eventName" maxlength="100" autocomplete="off" required>
+            </span>
+          </div>
+        </div>
+
+        <section class="card lot-card">
+          <figure class="map">
+            <img id="campus-map" src="../assets/map-boai.svg" alt="博愛校區地圖">
+            <figcaption><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 貢獻者</a></figcaption>
+          </figure>
+          <div class="lot-card__body">
+            <fieldset class="lot-picker">
+              <legend>停車場<span id="lots-hint"></span></legend>
+              <div class="field__value" id="lots"></div>
+            </fieldset>
+            <p class="lot-card__note" data-campus="博愛">
+              停放時間為上午 6 時至晚上 12 時。其他規定請見<a class="link" href="https://affair.utaipei.edu.tw/var/file/44/1044/img/1990/633946028.pdf" target="_blank" rel="noopener">博愛校區停車場管理及收費要點</a>。
+            </p>
+            <p class="lot-card__note" data-campus="天母" hidden>
+              天母校區停車場為委外經營，相關租用及收費問題，請洽俥亭停車事業股份有限公司。停管中心：<a class="link" href="tel:+886228726018">(02) 2872-6018</a>
+            </p>
+          </div>
+        </section>
+
+        <guest-table editable></guest-table>
+
+        <section class="card notice">
+          <h2 class="field__label">注意事項</h2>
+          <ol class="notes">
+            <li>車輛進出停車場一律按規定路線、限速行駛，並應停在停車格內，不得任意停放妨礙交通，違規者將拒絕再次申請。</li>
+            <li>本停車場僅提供車位，對車輛及車內物品不負保管責任，若造成損壞及遺失，概不負責，地震及颱風等天災時亦同。若於校園發生擦撞事故，由雙方人員自行解決，與本校無涉。</li>
+          </ol>
+        </section>
+
+        <div class="actions">
+          <button type="submit" class="button button--primary">送出申請</button>
+        </div>
+      </form>
+
+      <dialog id="consent-dialog" class="dialog dialog--wide" aria-labelledby="consent-title">
+        <form>
+          <h2 class="dialog__title" id="consent-title">注意事項</h2>
+          <ol class="notes"></ol>
+          <div class="form-field consent">
+            <label class="check-label">
+              <input type="checkbox" class="checkbox" data-error="請先勾選，表示已閱讀並同意注意事項" required>
+              我已閱讀並同意遵守以上注意事項
+            </label>
+          </div>
+          <div class="dialog__actions">
+            <button type="button" class="button button--plain" data-close>取消</button>
+            <button type="submit" class="button button--primary">確認送出</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </main>
+  <app-footer></app-footer>
+</body>
+</html>
