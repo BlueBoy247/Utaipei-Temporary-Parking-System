@@ -349,15 +349,29 @@ guest-table:not([editable]) .guest-table th:nth-child(n + 2) { width: auto; }
   .field:not(:has(input, select)) { align-items: baseline; }
   .field__label { flex-basis: 6.5em; color: var(--color-muted); font-size: 14px; }
 
-  .progress-card { display: block; padding: 16px 8px; }
-  .progress-card__title { margin: 0 8px 14px; }
-  .progress-steps { font-size: 14px; }
-  .progress-steps__date { font-size: 13px; }
+  .progress-card { display: block; padding: 14px 6px; }
+  .progress-card__title { margin: 0 8px 10px; }
+  .progress-steps { font-size: 13px; }
+  .progress-steps__item img { width: 32px; height: 32px; margin-bottom: 4px; }
+  .progress-steps__item + .progress-steps__item::before { top: 15px; }
+  .progress-steps__date { font-size: 12px; }
 
-  .overview { padding: 16px; }
+  .picker { height: var(--control-height); }
+  .overview { gap: 18px; padding: 14px; }
+  .overview__date { margin-bottom: 6px; font-size: 16px; }
+  .overview__date span { font-size: 14px; }
+  .overview__case { padding: 10px 0; }
+  .overview__case h4 { font-size: 15px; }
+  .overview__empty { padding: 6px 0 16px; }
+  .overview__heading { font-size: 15px; }
+  .overview__upcoming button { padding: 10px 0; }
+  .calendar__head { gap: 2px; margin-bottom: 6px; }
+  .calendar__title { font-size: 16px; }
+  .calendar__head .outline-button { height: 34px; }
+  .calendar__grid th { padding: 4px 0; font-size: 14px; }
   .calendar__grid td { padding: 1px; }
-  .calendar__day { height: 50px; }
-  .calendar__mark { font-size: 13px; }
+  .calendar__day { height: 42px; }
+  .calendar__mark { font-size: 12px; }
 }
 
 @media (min-width: 520px) and (max-width: 767px) {
@@ -375,16 +389,28 @@ guest-table:not([editable]) .guest-table th:nth-child(n + 2) { width: auto; }
   .guest-table td:nth-child(5):has(picker-field) { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   /* 空間不足時僅隱藏姓名的視覺呈現，仍保留給螢幕閱讀器 */
   .app-header__name { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-  .field, .field:has(> .field__value > .field-error, .form-field__hint) { flex-direction: column; align-items: stretch; gap: 2px; }
+  /* 需要輸入的欄位改為標題在上；唯讀的內容仍維持左右並排 */
+  .field:has(input, select), .field:has(> .field__value > .field-error, .form-field__hint) { flex-direction: column; align-items: stretch; gap: 4px; }
   .field:has(> .field__value > .field-error, .form-field__hint) .field__label { padding-top: 0; }
   .guest-table td:nth-child(5) .field-error { grid-column: 1; }
-  .field__label { flex: none; color: var(--color-muted); font-size: 15px; }
-  .field__value { flex: none; }
+  .field:has(input, select) > * { flex: none; }
   .overview__guests li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 4px 0; }
   .overview__guests span:last-child { grid-column: 1 / -1; text-align: left; }
 }
 
 @media (max-width: 359px) {
+  .info-grid, .guest-table { font-size: 14px; }
+  .application-table td:not(.table__empty) { font-size: 13px; }
+  .application-table td:nth-child(2) { font-size: 15px; }
+  .application-table td:nth-child(n + 5) { font-size: 14px; }
+  .application-table tbody tr:not(:has(.table__empty)) { column-gap: 8px; }
+  .guest-table tr:has(td):not(:has(.guest-table__input, .table__empty)) { column-gap: 8px; }
+  .guest-toolbar { column-gap: 8px; }
+  .guest-toolbar .time-range { gap: 6px; }
+  .guest-toolbar .picker { width: 64px; }
+  .guest-toolbar .outline-button { padding: 0 8px; font-size: 14px; }
+  .progress-steps { font-size: 12px; }
+  .progress-steps__label { white-space: nowrap; }
   .page-control { gap: 4px; font-size: 14px; }
   .page-control__button { padding: 0 6px; font-size: 14px; }
   .page-control__status { gap: 3px; }
