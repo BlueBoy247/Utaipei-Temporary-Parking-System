@@ -43,6 +43,7 @@ body {
 }
 
 h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+p, li, label { text-wrap: pretty; }
 img { display: block; }
 legend { padding: 0; }
 a { color: inherit; text-decoration: none; }
@@ -228,15 +229,38 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .empty-state { padding: 48px 24px; color: var(--color-muted); text-align: center; }
 
 @media (max-width: 767px) {
-  :root { --font-size-title: 26px; --font-size-body: 16px; }
+  :root { --font-size-title: 22px; --font-size-body: 15px; --control-height: 40px; --radius: 12px; --radius-small: 8px; }
 
-  .radio-row label { flex: 1 1 110px; }
-  .form-grid, .check-list { grid-template-columns: minmax(0, 1fr); }
-  .dialog { padding: 22px 20px; }
+  .button { min-width: 0; height: 46px; padding: 0 20px; font-size: 17px; }
+  .button--small { height: var(--control-height); padding: 0 14px; font-size: 16px; }
+  .outline-button { padding: 0 12px; font-size: 15px; }
+  .radio-row { gap: 10px; }
+  .radio-row label { flex: 1 1 110px; height: var(--control-height); }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .check-list { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 8px; }
+  .form-grid { gap: 12px; }
+  .form-field { gap: 4px; }
+  .form-field__hint, .table__sub { font-size: 14px; }
+  .field-error { font-size: 14px; }
+  .error { font-size: 15px; }
+  /* 輸入框小於 16px 時，iOS 會在點選後自動放大畫面 */
   .text-input, .textarea, .select select { font-size: 16px; }
+  .text-input { padding: 0 12px; }
+  .select select { padding: 0 32px 0 12px; }
+  .select .icon { right: 12px; }
+
+  .dialog { padding: 18px; font-size: 15px; }
+  .dialog__title { margin-bottom: 10px; font-size: 19px; }
+  .dialog__meta { font-size: 14px; }
+  /* 內容較長時，按鈕固定在視窗底部，不必捲到最後 */
+  .dialog__actions { position: sticky; bottom: -18px; gap: 10px; margin: 4px 0 -18px; padding: 14px 0 18px; background: #fff; }
+  .dialog__actions .button { min-width: 88px; height: var(--control-height); padding: 0 16px; font-size: 16px; }
+  .toast { bottom: 20px; padding: 10px 16px; }
+  .empty-state { padding: 32px 16px; }
 
   /* 窄螢幕：每一列改為卡片，欄位名稱取自 data-label */
   .table, .table tbody, .table tr, .table td { display: block; }
+  .table { font-size: inherit; }
   .table thead {
     position: absolute;
     width: 1px;
@@ -245,21 +269,21 @@ button:disabled { cursor: not-allowed; opacity: .45; }
     clip-path: inset(50%);
   }
   .table tbody tr:hover { background: none; }
-  .table tr { padding: 14px 0; border-bottom: 1px solid var(--color-line); }
+  .table tr { padding: 12px 0; border-bottom: 1px solid var(--color-line); }
   .table tbody tr:last-child { border-bottom: 0; }
   .table td {
     display: grid;
-    grid-template-columns: 7em minmax(0, 1fr);
+    grid-template-columns: 6.5em minmax(0, 1fr);
     align-items: center;
     height: auto;
-    min-height: 34px;
-    padding: 2px 0;
+    padding: 0;
     border: 0;
   }
-  .table td::before { content: attr(data-label); color: var(--color-muted); font-size: 15px; font-weight: 400; }
+  .table td::before { content: attr(data-label); color: var(--color-muted); font-size: 14px; font-weight: 400; }
   .table td:empty { display: none; }
-  .table .table__empty { display: grid; grid-template-columns: 1fr; height: 100px; }
+  .table .table__empty { display: grid; grid-template-columns: 1fr; height: 72px; }
   .table .table__empty::before { content: none; }
   .table td > a, .table td > button, .table td > .status, .table td > .checkbox { justify-self: start; }
-  .table td > a, .table .text-button { padding: 5px 0; }
+  /* 擴大點擊範圍，不影響排列 */
+  .table .text-button { margin: -4px -7px; padding: 8px 7px; }
 }
