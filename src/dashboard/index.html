@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>申請總覽｜臺北市立大學臨時停車申請系統</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+  <script type="module" src="../scripts/dashboard.js"></script>
+</head>
+<body>
+  <app-header></app-header>
+  <main aria-busy="true">
+    <header class="banner">
+      <div class="banner__inner">
+        <h1 class="page-title">申請總覽</h1>
+      </div>
+    </header>
+    <loading-car>載入中…</loading-car>
+    <div class="page dashboard">
+      <announcement-list compact></announcement-list>
+
+      <section id="my-applications">
+        <application-table mode="view" label="申請紀錄">
+          <a class="button button--primary button--small" href="../apply/">＋新增</a>
+        </application-table>
+      </section>
+
+      <section id="pending-applications" hidden>
+        <application-table mode="review" label="待處理案件"></application-table>
+      </section>
+
+      <section id="daily-overview">
+        <h2 class="section-title">每日臨停一覽</h2>
+      </section>
+    </div>
+  </main>
+  <app-footer></app-footer>
+</body>
+</html>

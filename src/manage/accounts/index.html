@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>帳號與單位｜臺北市立大學臨時停車申請系統</title>
+  <link rel="icon" href="../../assets/icon.png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+  <script type="module" src="../../scripts/manage-accounts.js"></script>
+</head>
+<body>
+  <app-header></app-header>
+  <main aria-busy="true">
+    <header class="banner">
+      <div class="banner__inner">
+        <h1 class="page-title">帳號與單位</h1>
+        <p class="page-lead">admin 為系統管理者，general 為總務處人員。單位審查權限依下方設定的單位主管。</p>
+      </div>
+    </header>
+    <loading-car>載入中…</loading-car>
+    <div class="page dashboard">
+      <section>
+        <div class="section-head">
+          <h2 class="section-title">帳號</h2>
+          <button type="button" class="button button--primary button--small" id="add-account" aria-label="新增帳號">＋新增</button>
+          <input type="search" class="text-input" id="search" placeholder="搜尋帳號、姓名或單位" aria-label="搜尋帳號、姓名或單位">
+        </div>
+        <data-table id="accounts" label="帳號"></data-table>
+      </section>
+      <section>
+        <div class="section-head">
+          <h2 class="section-title">單位</h2>
+          <button type="button" class="button button--primary button--small" id="add-unit" aria-label="新增單位">＋新增</button>
+        </div>
+        <data-table id="units" label="單位"></data-table>
+      </section>
+    </div>
+
+    <dialog id="account-dialog" class="dialog dialog--wide" aria-labelledby="account-dialog-title">
+      <form>
+        <h2 class="dialog__title" id="account-dialog-title"></h2>
+        <div class="form-grid">
+          <label class="form-field">
+            帳號
+            <input class="text-input" type="text" name="id" autocomplete="off" maxlength="64" autocapitalize="none" required>
+          </label>
+          <label class="form-field">
+            姓名
+            <input class="text-input" type="text" name="name" autocomplete="off" maxlength="40" required>
+          </label>
+          <label class="form-field form-field--wide">
+            Email
+            <input class="text-input" type="email" name="email" autocomplete="off" maxlength="100" required>
+          </label>
+          <fieldset class="form-field form-field--wide">
+            <legend>所屬單位</legend>
+            <span class="form-field__hint">可複選；未選擇時，使用者可在申請時自行挑選單位</span>
+            <div class="check-list" id="unit-options"></div>
+          </fieldset>
+          <label class="check-label form-field--wide"><input type="checkbox" class="checkbox" name="suspended">停用此帳號</label>
+        </div>
+        <p class="error" role="alert"></p>
+        <div class="dialog__actions">
+          <button type="button" class="button button--plain" data-close>取消</button>
+          <button type="submit" class="button button--primary">儲存</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="unit-dialog" class="dialog" aria-labelledby="unit-dialog-title">
+      <form>
+        <h2 class="dialog__title" id="unit-dialog-title"></h2>
+        <div class="form-grid">
+          <label class="form-field form-field--wide">
+            單位名稱
+            <input class="text-input" type="text" name="name" autocomplete="off" maxlength="30" required>
+          </label>
+          <label class="form-field">
+            單位主管
+            <span class="select"><select name="managerId"></select><span class="icon icon--down"></span></span>
+            <span class="form-field__hint">未設定或停用時，由上級單位主管審查</span>
+          </label>
+          <label class="form-field">
+            上級單位
+            <span class="select"><select name="parent"></select><span class="icon icon--down"></span></span>
+          </label>
+        </div>
+        <p class="error" role="alert"></p>
+        <div class="dialog__actions">
+          <button type="button" class="button button--plain" data-close>取消</button>
+          <button type="submit" class="button button--primary">儲存</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <app-footer></app-footer>
+</body>
+</html>

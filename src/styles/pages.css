@@ -1,0 +1,197 @@
+.page { width: 100%; max-width: 1440px; margin: 0 auto; padding: 32px 32px 56px; }
+.page-title { font-size: var(--font-size-title); font-weight: 700; line-height: 1.4; }
+
+/* 內頁標題區：延續首頁主視覺，取景於校舍與操場，左側淡化以襯托標題 */
+.banner { background: linear-gradient(#ffffffc2, #ffffffc2), url('../assets/campus.jpg') 50% 80% / cover; }
+.banner__inner { display: flex; flex-wrap: wrap; align-content: center; align-items: center; gap: 2px 20px; max-width: 1440px; min-height: 180px; margin: 0 auto; padding: 22px 32px; }
+.banner .back-link { color: var(--color-brand); }
+/* 返回連結與說明各自獨立一行 */
+.banner .back-link, .banner .page-lead { flex: 0 0 100%; }
+.banner .page-lead { color: var(--color-ink); }
+.banner .page-lead strong { color: var(--color-ink); font-weight: 700; white-space: nowrap; }
+.page-lead { color: var(--color-muted); }
+
+/* 載入中 */
+main[aria-busy="true"] > .page, main[aria-busy="true"] .page-lead, main:not([aria-busy="true"]) > loading-car { display: none; }
+main > loading-car { min-height: 60vh; }
+.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; }
+.back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.section-title { font-size: 30px; font-weight: 700; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+.actions__note { flex-basis: 100%; color: var(--color-muted); text-align: center; }
+#status { font-size: 20px; font-weight: 500; }
+.banner #status { filter: brightness(.65); } /* 照片上需要較深的文字顏色 */
+
+/* 對外首頁 */
+.hero { position: relative; display: flex; flex-direction: column; height: clamp(560px, calc(100vh - 90px), 760px); padding: 26px max(32px, calc((100vw - 1376px) / 2)) 72px; background: url('../assets/campus.jpg') 50% 72% / cover; }
+.hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, #ffffffc2 24%, #fff0 66%); content: ''; }
+.hero > * { position: relative; }
+.hero__slogan { margin-top: auto; font-size: clamp(44px, 4.6vw, 64px); font-weight: 700; letter-spacing: .04em; line-height: 1.35; }
+.hero__actions { display: flex; gap: 24px; margin-top: 34px; }
+.hero__button { display: flex; align-items: center; justify-content: center; gap: 12px; width: 236px; height: 76px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-card); font-size: 26px; font-weight: 500; }
+.hero__button:hover { background: var(--color-soft); }
+.hero__button--primary, .hero__button--primary:hover { background: var(--gradient-brand); color: #fff; }
+.hero__button--primary { box-shadow: var(--shadow-card), inset 0 0 0 100px #1d3a5700; }
+.hero__button--primary:hover { box-shadow: var(--shadow-card), inset 0 0 0 100px #1d3a5799; }
+
+/* 標題在左、內容在右；底色交錯以區分段落 */
+.band--white { background: #fff; }
+.band__inner { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px 40px; max-width: 1440px; margin: 0 auto; padding: 56px 32px; }
+.flow { display: flex; padding: 0; list-style: none; counter-reset: step; }
+.flow li { position: relative; flex: 1; padding-right: 20px; counter-increment: step; }
+.flow li::before { position: relative; z-index: 1; display: grid; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 50%; background: var(--color-brand); color: #fff; content: counter(step); font-size: 22px; font-weight: 700; place-items: center; }
+.flow li:not(:last-child)::after { position: absolute; top: 23px; left: 48px; width: calc(100% - 48px); border-top: 2px solid var(--color-line); content: ''; }
+.flow strong { display: block; font-size: 22px; font-weight: 700; }
+.flow span { display: block; color: var(--color-muted); }
+.flow__deadline { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--color-line); }
+.flow__deadline strong { color: var(--color-brand); }
+.campus__body { display: grid; align-content: center; gap: 14px; padding: 28px 30px; }
+.campus__name { font-size: 24px; font-weight: 700; line-height: 1.4; }
+.campus__source { color: var(--color-muted); font-size: 15px; }
+.facts { display: grid; gap: 8px; }
+.facts div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 12px; }
+.facts dt { color: var(--color-muted); }
+#notice .notes { display: grid; gap: 8px; }
+
+/* 登入 */
+.login { display: grid; flex: 1; min-height: 600px; padding: 56px 16px; background: linear-gradient(#e8f1f580, #e8f1f580), url('../assets/campus.jpg') 50% 72% / cover; place-content: center; }
+.login__form { display: grid; gap: 18px; width: min(460px, calc(100vw - 32px)); padding: 32px 36px 36px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-popover); }
+.login__form .page-title { margin-bottom: 6px; }
+.login__form .error:empty { display: none; }
+.demo-accounts { margin-top: 6px; padding-top: 18px; border-top: 1px solid var(--color-line); }
+.demo-accounts__title { font-size: 16px; font-weight: 500; }
+.demo-accounts__list { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 2px 4px; margin: 8px -10px 0; padding: 0; list-style: none; }
+.demo-accounts__list button { display: block; width: 100%; padding: 6px 10px; border-radius: var(--radius-small); color: var(--color-brand); font-size: 16px; font-weight: 500; line-height: 1.5; text-align: left; }
+.demo-accounts__list button:hover { background: var(--color-hover); }
+.demo-accounts__list small { display: block; color: var(--color-muted); font-size: 14px; font-weight: 400; }
+
+/* 申請總覽 */
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 24px; }
+
+/* 查看與審核申請 */
+.message-card { display: flex; align-items: baseline; padding: 20px 30px; }
+.message-card > div, .message-card > p { flex: 1; min-width: 0; }
+.message-card p { white-space: pre-line; }
+.message-card__meta { color: var(--color-muted); font-size: 15px; }
+.message-card--returned .field__label { color: var(--color-return); }
+.message-card--rejected .field__label { color: var(--color-reject); }
+
+/* 新增申請：輸入框會讓列距看起來較小，因此比唯讀頁面寬鬆 */
+.page--apply .info-grid { gap: 20px 32px; padding: 28px 30px; }
+.schedule { display: flex; align-items: center; gap: 8px 12px; }
+.schedule:has(.field-error) { flex-wrap: wrap; row-gap: 0; }
+.schedule .field-error { flex-basis: 100%; }
+.schedule__time { display: flex; align-items: center; gap: 6px; }
+.page--apply .select, .page--apply .select select { width: 100%; }
+.page--apply .picker, .page--apply .field .text-input, .page--apply .field select { height: 45px; }
+
+/* 校區地圖與停車場 */
+/* 高度至少能容納整張地圖（640×300）；右側內容較高時才裁切左右兩側 */
+.map { position: relative; margin: 0; overflow: hidden; }
+.map::before { display: block; padding-top: 46.875%; content: ''; }
+.map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.map figcaption { position: absolute; right: 0; bottom: 0; padding: 1px 8px; border-top-left-radius: var(--radius-small); background: #ffffffd9; color: var(--color-muted); font-size: 13px; }
+.map a:hover { text-decoration: underline; }
+.lot-card, .campus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; }
+.lot-card__body { display: grid; align-content: center; gap: 16px; padding: 24px 30px; }
+.lot-card__note { color: var(--color-muted); font-size: 16px; }
+.lot-picker { min-width: 0; margin: 0; padding: 0; border: 0; }
+.lot-picker legend { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; width: 100%; margin-bottom: 10px; font-weight: 500; }
+.lot-picker legend span { color: var(--color-muted); font-size: 16px; font-weight: 400; }
+.lot-picker .field__value { display: grid; gap: 10px; }
+.lot { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 18px; border: 1px solid var(--color-control); border-radius: var(--radius); cursor: pointer; }
+.lot:hover { background: var(--color-hover); }
+.lot input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--color-brand); cursor: pointer; }
+.lot:has(:checked) { border-color: var(--color-brand); background: var(--color-soft); box-shadow: inset 0 0 0 1px var(--color-brand); }
+.lot:has(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.lot input:focus-visible { outline: 0; }
+.lot__name { font-weight: 500; }
+.lot__count { margin-left: auto; color: var(--color-muted); font-size: 16px; white-space: nowrap; }
+.lot:has(:checked) .lot__count { color: var(--color-brand-dark); }
+.lot .lot__count.lot__count--full { color: var(--color-reject); font-weight: 500; }
+
+.consent { margin-top: 16px; }
+.notice { display: flex; align-items: baseline; padding: 20px 30px; }
+.notice ol { flex: 1; min-width: 0; }
+
+/* 管理頁面 */
+.capacity { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 28px 48px; padding: 24px 30px; }
+.capacity .form-field__hint { margin-top: 8px; }
+.capacity__day { display: grid; gap: 16px; }
+.capacity__date { font-size: 22px; font-weight: 700; }
+.inline-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.inline-form .form-field { flex: 1 1 100px; }
+.col-date { width: 130px; }
+.col-short { width: 110px; }
+.col-status { width: 120px; }
+.col-actions { width: 130px; }
+.col-medium { width: 230px; }
+.col-time { width: 190px; }
+#daily-overview .section-title { margin-bottom: 14px; }
+.page--apply .picker[data-type="date"] { width: 216px; }
+
+@media (min-width: 1360px) {
+  .info-grid, .page--apply .notice, .message-card, .progress-card__title, .dashboard .application-table { font-size: 20px; }
+}
+
+@media (max-width: 1359px) {
+  /* 表單欄位較寬，兩欄排版需要更多空間 */
+  .page--apply .info-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1023px) {
+  .page { padding: 28px 24px 48px; }
+  .banner__inner { min-height: 150px; padding: 20px 24px; }
+  .band__inner { grid-template-columns: minmax(0, 1fr); padding: 40px 24px; }
+  .lot-card, .campus { grid-template-columns: minmax(0, 1fr); }
+  .hero { height: 560px; padding-inline: 24px; }
+  .capacity { grid-template-columns: minmax(0, 1fr); }
+  .col-medium { width: 170px; }
+  .col-time { width: 164px; }
+  .col-date { width: 108px; }
+  .col-short { width: 88px; }
+  .col-status { width: 100px; }
+  .col-actions { width: 104px; }
+  .table__actions { gap: 4px 14px; }
+}
+
+@media (max-width: 767px) {
+  .page { padding: 22px 16px 40px; }
+  .stack { gap: 16px; }
+  .section-title { font-size: 24px; }
+  .actions { gap: 12px; margin-top: 20px; }
+  .actions .button { flex: 1 1 100px; min-width: 0; }
+  .hero { height: 540px; padding: 16px 16px 28px; background-position: 62% 72%; }
+  .hero::before { background: linear-gradient(#fff0 25%, #ffffffc7 62%); }
+  .hero__slogan { font-size: clamp(34px, 10vw, 44px); }
+  .hero__actions { gap: 12px; margin-top: 20px; }
+  .hero__button { flex: 1; width: auto; height: 60px; gap: 9px; font-size: 20px; }
+  /* 窄螢幕放大照片，讓畫面落在校舍而非天空 */
+  .banner { background-size: auto, max(720px, 100%) auto; background-position: 0 0, 62% 80%; }
+  .banner__inner { min-height: 112px; padding: 16px; }
+  .band__inner { padding: 32px 16px; }
+  .flow { flex-direction: column; gap: 22px; }
+  .flow li { min-height: 48px; padding: 0 0 0 62px; }
+  .flow li::before { position: absolute; top: 4px; left: 0; width: 42px; height: 42px; margin: 0; font-size: 18px; }
+  .flow li:not(:last-child)::after { top: 46px; bottom: -26px; left: 20px; width: 0; border: 0; border-left: 2px solid var(--color-line); }
+  .flow strong { font-size: 18px; }
+  .flow__deadline { margin-top: 22px; }
+  .campus__body, .lot-card__body { padding: 18px 16px; }
+  .campus__name { font-size: 20px; }
+  .map::before { content: none; }
+  .map img { position: static; height: auto; }
+  .map figcaption { position: static; padding: 2px 16px 0; background: none; text-align: right; }
+  .capacity { padding: 16px; }
+  .login { min-height: 0; padding: 40px 16px 56px; }
+  .login__form { padding: 22px 18px 24px; }
+  .dashboard { gap: 32px; }
+  .page--apply .info-grid { gap: 16px; padding: 18px 16px; }
+  .schedule, .schedule:has(.field-error) { flex-wrap: wrap; row-gap: 8px; }
+  .schedule .field-error { margin-top: -4px; }
+  .message-card, .notice { padding: 14px 16px; }
+}
+
+@media (max-width: 519px) {
+  .message-card, .notice { flex-direction: column; gap: 6px; }
+}

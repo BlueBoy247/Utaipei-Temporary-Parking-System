@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>臺北市立大學臨時停車申請系統</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+  <script type="module" src="scripts/home.js"></script>
+</head>
+<body>
+  <app-header></app-header>
+  <main>
+    <section class="hero">
+      <announcement-list compact></announcement-list>
+      <h1 class="hero__slogan">臨時停車<br>線上申請更便利</h1>
+      <div class="hero__actions">
+        <a class="hero__button hero__button--primary" href="apply/"><span class="icon icon--edit"></span>立即申請</a>
+        <a class="hero__button" href="dashboard/"><span class="icon icon--progress"></span>進度查詢</a>
+      </div>
+    </section>
+
+    <section class="band" id="announcements">
+      <div class="band__inner">
+        <h2 class="section-title">最新公告</h2>
+        <announcement-list class="card"></announcement-list>
+      </div>
+    </section>
+
+    <section class="band band--white" id="flow">
+      <div class="band__inner">
+        <h2 class="section-title">申請流程</h2>
+        <div>
+          <ol class="flow">
+            <li><strong>申請送出</strong><span>填寫活動資訊與貴賓名單</span></li>
+            <li><strong>單位審查</strong><span>申請單位主管確認活動內容</span></li>
+            <li><strong>總務處核准</strong><span>總務處事務組確認車位數量</span></li>
+            <li><strong>車牌建檔</strong><span>登錄車號，完成後即可入校</span></li>
+          </ol>
+          <p class="flow__deadline">申請期限為活動 <strong>2 日前</strong>提出（扣除例假日）</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="parking">
+      <div class="band__inner">
+        <h2 class="section-title">停車資訊</h2>
+        <div class="stack">
+          <article class="card campus">
+            <figure class="map">
+              <img src="assets/map-boai.svg" alt="博愛校區地圖">
+              <figcaption><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 貢獻者</a></figcaption>
+            </figure>
+            <div class="campus__body">
+              <h3 class="campus__name">博愛校區</h3>
+              <dl class="facts">
+                <div><dt>停車場</dt><dd data-lots="博愛"></dd></div>
+                <div><dt>停放時間</dt><dd>上午 6 時至晚上 12 時。農曆春節假期，勤樸樓停車場停止開放</dd></div>
+                <div><dt>車輛種類</dt><dd>小型客貨車</dd></div>
+                <div><dt>貴賓車輛</dt><dd>由相關單位事前申請，暫不收費</dd></div>
+                <div><dt>場內規定</dt><dd>限速 15 公里以下，怠速不得超過 3 分鐘，禁止吸菸及洗車</dd></div>
+              </dl>
+              <p class="campus__source">以上摘自<a class="link" href="https://affair.utaipei.edu.tw/var/file/44/1044/img/1990/633946028.pdf" target="_blank" rel="noopener">博愛校區停車場管理及收費要點（PDF）</a>，民國 115 年 1 月 1 日起實施</p>
+            </div>
+          </article>
+          <article class="card campus">
+            <figure class="map">
+              <img src="assets/map-tianmu.svg" alt="天母校區地圖">
+              <figcaption><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 貢獻者</a></figcaption>
+            </figure>
+            <div class="campus__body">
+              <h3 class="campus__name">天母校區</h3>
+              <dl class="facts">
+                <div><dt>停車場</dt><dd data-lots="天母"></dd></div>
+                <div><dt>停管中心</dt><dd><a class="link" href="tel:+886228726018">(02) 2872-6018</a></dd></div>
+              </dl>
+              <p>天母校區停車場為委外經營，相關租用及收費問題，請洽俥亭停車事業股份有限公司。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--white" id="notice">
+      <div class="band__inner">
+        <h2 class="section-title">注意事項</h2>
+        <ol class="notes">
+          <li>車輛進出停車場一律按規定路線、限速行駛，並應停在停車格內，不得任意停放妨礙交通，違規者將拒絕再次申請。</li>
+          <li>本停車場僅提供車位，對車輛及車內物品不負保管責任，若造成損壞及遺失，概不負責，地震及颱風等天災時亦同。若於校園發生擦撞事故，由雙方人員自行解決，與本校無涉。</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <app-footer></app-footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>違規黑名單｜臺北市立大學臨時停車申請系統</title>
+  <link rel="icon" href="../../assets/icon.png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+  <script type="module" src="../../scripts/manage-blacklist.js"></script>
+</head>
+<body>
+  <app-header></app-header>
+  <main aria-busy="true">
+    <header class="banner">
+      <div class="banner__inner">
+        <h1 class="page-title">違規黑名單</h1>
+        <p class="page-lead">限制期間內，名單中的車號無法申請臨時停車。</p>
+      </div>
+    </header>
+    <loading-car>載入中…</loading-car>
+    <div class="page">
+      <div class="section-head">
+        <button type="button" class="button button--primary button--small" id="add" aria-label="新增車輛">＋新增</button>
+        <input type="search" class="text-input" id="search" placeholder="搜尋車號或原因" aria-label="搜尋車號或原因">
+      </div>
+      <data-table label="違規黑名單"></data-table>
+
+      <dialog id="blacklist-dialog" class="dialog" aria-labelledby="blacklist-dialog-title">
+        <form>
+          <h2 class="dialog__title" id="blacklist-dialog-title"></h2>
+          <div class="form-grid">
+            <label class="form-field form-field--wide">
+              車號
+              <input class="text-input" type="text" name="plate" autocomplete="off" maxlength="12" placeholder="ABC-1235" required>
+            </label>
+            <label class="form-field">
+              違規日期
+              <input class="text-input" type="date" name="createdDate" autocomplete="off" required>
+            </label>
+            <label class="form-field">
+              限制至
+              <input class="text-input" type="date" name="endDate" autocomplete="off">
+              <span class="form-field__hint">留空表示無期限</span>
+            </label>
+            <label class="form-field form-field--wide">
+              違規原因
+              <textarea class="textarea" name="reason" rows="3" maxlength="200" required></textarea>
+            </label>
+          </div>
+          <p class="error" role="alert"></p>
+          <div class="dialog__actions">
+            <button type="button" class="button button--plain" data-close>取消</button>
+            <button type="submit" class="button button--primary">儲存</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </main>
+  <app-footer></app-footer>
+</body>
+</html>
